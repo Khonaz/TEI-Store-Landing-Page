@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zanohk Media | Creator Deployment Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Calendly link widget begin -->
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <!-- Calendly link widget end -->
+
+    <style>
+        :root {
+            --gold-primary: #B38728;
+            --gold-light: #FCF6BA;
+            --gold-dark: #8A6E2F;
+            --black-deep: #050505;
+        }
+
+        body {
+            background-color: var(--black-deep);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .font-outfit {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* --- ADVANCED ANIMATIONS --- */
+
+        .gold-text-gradient {
+            background: linear-gradient(90deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #BF953F);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .gold-bg-gradient {
+            background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 50%, #B38728 100%);
+            background-size: 200% 200%;
+            animation: flowGradient 8s ease infinite;
+        }
+
+        @keyframes flowGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .gold-border {
+            border: 1px solid transparent;
+            background: linear-gradient(var(--black-deep), var(--black-deep)) padding-box,
+                        linear-gradient(135deg, #BF953F, #FCF6BA, #B38728) border-box;
+            box-shadow: 0 0 20px rgba(179, 135, 40, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(179, 135, 40, 0.1);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(252, 246, 186, 0.4);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(179, 135, 40, 0.2);
+        }
+
+        /* Ambient Background Dust */
+        .gold-dust {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, rgba(179, 135, 40, 0.05), transparent 80%);
+            z-index: -1;
+        }
+
+        .light-leak {
+            position: absolute;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(179, 135, 40, 0.1) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            filter: blur(80px);
+            animation: pulseLeak 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseLeak {
+            from { opacity: 0.3; transform: scale(1); }
+            to { opacity: 0.6; transform: scale(1.2); }
+        }
+
+        /* 3D Orbitals */
+        .orbit-container {
+            perspective: 1000px;
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px; height: 400px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .ring {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: 1px solid rgba(179, 135, 40, 0.2);
+            border-radius: 50%;
+            animation: rotateRing 20s linear infinite;
+        }
+
+        .ring-2 {
+            width: 120%; height: 120%;
+            top: -10%; left: -10%;
+            border-color: rgba(252, 246, 186, 0.1);
+            animation: rotateRing 30s linear infinite reverse;
+        }
+
+        @keyframes rotateRing {
+            from { transform: rotateX(70deg) rotateY(0deg) rotateZ(0deg); }
+            to { transform: rotateX(70deg) rotateY(0deg) rotateZ(360deg); }
+        }
+
+        .animate-float-hero {
+            animation: floatHero 6s ease-in-out infinite;
+        }
+
+        @keyframes floatHero {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .price-card-popular {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(179, 135, 40, 0.25);
+            z-index: 10;
+            border: 1px solid var(--gold-light) !important;
+        }
+
+        .cta-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(179, 135, 40, 0.4);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+
+        input, textarea {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(179, 135, 40, 0.2) !important;
+            color: white !important;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none !important;
+            border-color: var(--gold-primary) !important;
+            background: rgba(255, 255, 255, 0.08) !important;
+            box-shadow: 0 0 15px rgba(179, 135, 40, 0.2);
+        }
+
+        /* Smooth reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Uniform Icon Style */
+        .check-icon-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .check-icon-circle svg {
+            width: 12px;
+            height: 12px;
+            color: black;
+        }
+
+        /* Standardized Logo Marquee */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: fit-content;
+            animation: marquee 40s linear infinite;
+        }
+        .logo-container {
+            height: 60px; /* Fixed height for uniformity */
+            width: 160px; /* Fixed width for consistent spacing */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .logo-item {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            /* Standardize appearance: making them all white/silver by default */
+            filter: grayscale(1) brightness(2) contrast(0.5);
+            opacity: 0.5;
+            transition: all 0.5s ease;
+        }
+        .logo-item:hover {
+            filter: grayscale(0) brightness(1) contrast(1);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="selection:bg-yellow-500/30">
+
+    <div class="gold-dust"></div>
+
+    <!-- Nav -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center bg-black/40 backdrop-blur-2xl border-b border-white/5">
+        <div class="flex items-center gap-4 group">
+            <div class="relative overflow-hidden rounded-lg">
+                <img src="Zanohk_Media_Logo-01_2_40.png" alt="Zanohk Media Logo" class="h-10 w-auto transition-transform duration-500 group-hover:scale-110">
+            </div>
+            <span class="text-xl font-bold gold-text-gradient tracking-tighter hidden sm:block uppercase">ZANOHK MEDIA</span>
+        </div>
+        <div class="hidden lg:flex gap-10 text-[11px] font-bold tracking-[0.2em] text-gray-400 uppercase">
+            <a href="#why" class="hover:text-white transition-colors">Why Us</a>
+            <a href="#system" class="hover:text-white transition-colors">The System</a>
+            <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+            <a href="#creators" class="hover:text-white transition-colors">Join Us</a>
+            <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        </div>
+        <button onclick="Calendly.initPopupWidget({url: 'https://calendly.com/ukhonastuurman32/30min'});return false;" class="px-7 py-2.5 rounded-full gold-bg-gradient text-black font-black text-[10px] tracking-widest uppercase cta-button">
+            Book Call
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 overflow-hidden">
+        <div class="light-leak -top-20 -left-20"></div>
+        <div class="light-leak bottom-0 -right-20" style="animation-delay: -5s"></div>
+
+        <!-- 3D Decor -->
+        <div class="orbit-container">
+            <div class="ring"></div>
+            <div class="ring ring-2"></div>
+        </div>
+
+        <div class="animate-float-hero mb-12 relative z-10">
+            <div class="w-40 h-40 md:w-60 md:h-60 mx-auto gold-border rounded-[2.5rem] flex items-center justify-center bg-black/80 backdrop-blur-md overflow-hidden p-6 shadow-2xl border-white/10">
+                <img src="Zanohk_Media_Logo-01_2_40.png" alt="Zanohk Media Logo" class="w-full h-full object-contain">
+            </div>
+        </div>
+
+        <div class="relative z-10">
+            <h1 class="text-5xl md:text-8xl font-black tracking-tighter max-w-6xl leading-[1] mb-8 font-outfit">
+                TURN YOUR EVENT INTO A LIVE <br>
+                <span class="gold-text-gradient uppercase">Social Media Engine.</span>
+            </h1>
+            
+            <p class="text-xl md:text-3xl text-gray-400 max-w-3xl mx-auto mb-12 font-light leading-relaxed">
+                We deploy high-performance creator teams to turn moments into <span class="text-white font-medium">real-time digital leverage.</span>
+            </p>
+
+            <div class="flex flex-col items-center gap-6 mb-16">
+                <button onclick="Calendly.initPopupWidget({url: 'https://calendly.com/ukhonastuurman32/30min'});return false;" class="px-12 py-6 rounded-2xl gold-bg-gradient text-black font-black text-2xl cta-button uppercase tracking-widest shadow-2xl">
+                    DEPLOY CREATORS NOW
+                </button>
+                <div class="flex items-center gap-3 text-gray-500 text-xs font-bold tracking-widest uppercase">
+                    <span class="flex h-3 w-3 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-primary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-gold-primary"></span>
+                    </span>
+                    Events & Strategic Industry Deployments
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Standardized Brands Marquee Section -->
+    <section class="py-16 bg-black border-y border-white/5 relative z-20">
+        <div class="max-w-7xl mx-auto px-6 mb-12 text-center">
+            <p class="text-[10px] uppercase tracking-[0.6em] font-black text-gray-600 mb-2">Strategic Infrastructure For</p>
+            <h2 class="text-xl font-bold uppercase tracking-widest gold-text-gradient">Industry Leading Partners</h2>
+        </div>
+        <div class="overflow-hidden whitespace-nowrap relative">
+            <!-- Fade overlays -->
+            <div class="absolute left-0 top-0 w-48 h-full bg-gradient-to-r from-black to-transparent z-10"></div>
+            <div class="absolute right-0 top-0 w-48 h-full bg-gradient-to-l from-black to-transparent z-10"></div>
+            
+            <div class="animate-marquee flex items-center gap-16 py-4">
+                <!-- Original Set -->
+                <div class="logo-container"><img src="a127fc187c95b51e0b597c5050c2463d.png" alt="Nescafe" class="logo-item"></div>
+                <div class="logo-container"><img src="[CITYPNG.COM]Volvo Logo Emblem HD PNG - 3000x3000.png" alt="Volvo" class="logo-item"></div>
+                <div class="logo-container"><img src="cisco-blue-logo-png-735811696610010utjhevbxcl.png" alt="Cisco" class="logo-item"></div>
+                <div class="logo-container"><img src="Wisani Spa logo Transparent.png" alt="Wisani Spa" class="logo-item"></div>
+                <div class="logo-container"><img src="SAICS Logo + Slogan.png" alt="SAICS" class="logo-item"></div>
+                <div class="logo-container"><img src="hoyohoyo-hotels-resorts-logo-2 (1).png" alt="Hoyohoyo" class="logo-item"></div>
+                <div class="logo-container"><img src="CHOC Transparent Logo (1).png" alt="CHOC" class="logo-item"></div>
+                
+                <!-- Duplicate for Loop -->
+                <div class="logo-container"><img src="a127fc187c95b51e0b597c5050c2463d.png" alt="Nescafe" class="logo-item"></div>
+                <div class="logo-container"><img src="[CITYPNG.COM]Volvo Logo Emblem HD PNG - 3000x3000.png" alt="Volvo" class="logo-item"></div>
+                <div class="logo-container"><img src="cisco-blue-logo-png-735811696610010utjhevbxcl.png" alt="Cisco" class="logo-item"></div>
+                <div class="logo-container"><img src="Wisani Spa logo Transparent.png" alt="Wisani Spa" class="logo-item"></div>
+                <div class="logo-container"><img src="SAICS Logo + Slogan.png" alt="SAICS" class="logo-item"></div>
+                <div class="logo-container"><img src="hoyohoyo-hotels-resorts-logo-2 (1).png" alt="Hoyohoyo" class="logo-item"></div>
+                <div class="logo-container"><img src="CHOC Transparent Logo (1).png" alt="CHOC" class="logo-item"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="why" class="py-32 px-6 bg-[#030303] reveal">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div>
+                    <h2 class="text-4xl md:text-6xl font-bold mb-10 leading-tight tracking-tighter uppercase">
+                        THE <span class="text-red-600">POST-EVENT CRASH</span> <br> IS KILLING YOUR ROI.
+                    </h2>
+                    <p class="text-gray-400 text-xl mb-12 leading-relaxed">
+                        Traditional event coverage is slow and outdated. By the time your recap video is edited, the world has moved on.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="glass-card p-6 rounded-2xl flex gap-6 group hover:border-red-500/50">
+                            <div class="text-red-600 flex-shrink-0 pt-1 group-hover:scale-110 transition-transform">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-black text-white uppercase text-lg tracking-tight mb-1">The 3-Week Delay</h4>
+                                <p class="text-gray-500">Traditional crews deliver content weeks later. We deliver when the hype is peak.</p>
+                            </div>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl flex gap-6 group hover:border-red-500/50">
+                            <div class="text-red-600 flex-shrink-0 pt-1 group-hover:scale-110 transition-transform">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-black text-white uppercase text-lg tracking-tight mb-1">Low-Volume Production</h4>
+                                <p class="text-gray-500">1 video doesn't feed the algorithm. You need dozens of platform-native assets.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <div class="absolute inset-0 gold-bg-gradient opacity-20 blur-[100px] group-hover:opacity-40 transition-opacity"></div>
+                    <div class="glass-card rounded-[3rem] p-12 relative border-white/10">
+                        <div class="flex items-center gap-3 mb-10">
+                            <div class="w-4 h-4 rounded-full bg-red-600 animate-pulse"></div>
+                            <div class="w-4 h-4 rounded-full bg-yellow-600 opacity-50"></div>
+                            <div class="w-4 h-4 rounded-full bg-green-600 opacity-50"></div>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="h-3 w-3/4 bg-white/5 rounded-full overflow-hidden relative">
+                                <div class="absolute top-0 left-0 h-full bg-red-600 w-full animate-[shimmerBar_3s_infinite]"></div>
+                            </div>
+                            <div class="h-3 w-full bg-white/5 rounded-full overflow-hidden">
+                                <div class="h-full bg-red-600 w-1/2"></div>
+                            </div>
+                            <div class="py-20 border border-white/5 rounded-3xl flex items-center justify-center bg-black/40">
+                                <span class="text-red-500 font-black uppercase text-2xl tracking-[0.3em] animate-pulse">ROI DROPPING</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beyond Events Section -->
+    <section class="py-32 px-6 bg-black reveal">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-6">INFRASTRUCTURE FOR <br> <span class="gold-text-gradient">EVERY FRONTIER.</span></h2>
+                <p class="text-gray-400 text-xl max-w-3xl mx-auto font-light leading-relaxed italic">
+                    While we specialize in high-stakes events, our Creator Deployment System is engineered for any brand requiring <span class="text-white font-medium">high-volume, strategic narrative control.</span>
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Industry 1 -->
+                <div class="glass-card p-8 rounded-3xl border-white/5 group relative overflow-hidden">
+                    <div class="absolute -bottom-4 -right-4 text-gold-primary opacity-5 group-hover:opacity-10 transition-opacity">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 7v1a3 3 0 006 0V7m0 1a3 3 0 006 0V7m0 1a3 3 0 006 0V7M4 21V7m16 14V7M9 21V7M15 21V7M4 7V4a1 1 0 011-1h14a1 1 0 011 1v3M9 3v4M15 3v4"/></svg>
+                    </div>
+                    <h4 class="text-gold-primary font-black uppercase tracking-widest text-xs mb-4">Retail & Commerce</h4>
+                    <h3 class="text-2xl font-bold text-white mb-4 uppercase">E-Commerce Scaling</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Massive content volume for product launches, seasonal campaigns, and brand-native storytelling.</p>
+                </div>
+
+                <!-- Industry 2 -->
+                <div class="glass-card p-8 rounded-3xl border-white/5 group relative overflow-hidden">
+                    <div class="absolute -bottom-4 -right-4 text-gold-primary opacity-5 group-hover:opacity-10 transition-opacity">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </div>
+                    <h4 class="text-gold-primary font-black uppercase tracking-widest text-xs mb-4">Architecture</h4>
+                    <h3 class="text-2xl font-bold text-white mb-4 uppercase">Luxury Real Estate</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Strategic creator deployment for high-ticket property narratives, tours, and lifestyle positioning.</p>
+                </div>
+
+                <!-- Industry 3 -->
+                <div class="glass-card p-8 rounded-3xl border-white/5 group relative overflow-hidden">
+                    <div class="absolute -bottom-4 -right-4 text-gold-primary opacity-5 group-hover:opacity-10 transition-opacity">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                    </div>
+                    <h4 class="text-gold-primary font-black uppercase tracking-widest text-xs mb-4">Enterprise</h4>
+                    <h3 class="text-2xl font-bold text-white mb-4 uppercase">Corporate Identity</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Turn corporate culture, internal summits, and innovation labs into external brand authority.</p>
+                </div>
+
+                <!-- Industry 4 -->
+                <div class="glass-card p-8 rounded-3xl border-white/5 group relative overflow-hidden">
+                    <div class="absolute -bottom-4 -right-4 text-gold-primary opacity-5 group-hover:opacity-10 transition-opacity">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M12 2l-2 2M12 2l2 2"/></svg>
+                    </div>
+                    <h4 class="text-gold-primary font-black uppercase tracking-widest text-xs mb-4">Fashion</h4>
+                    <h3 class="text-2xl font-bold text-white mb-4 uppercase">Lifestyle & Arts</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">High-energy deployment for studios, galleries, and high-growth lifestyle brands.</p>
+                </div>
+            </div>
+
+            <div class="mt-20 text-center">
+                <p class="text-gray-500 uppercase text-[10px] tracking-[0.4em] font-black mb-8">Operating Across All High-Growth Sectors</p>
+                <a href="#contact" class="text-gold-primary hover:text-white border-b border-gold-primary transition-colors pb-1 uppercase tracking-widest text-sm font-black">
+                    Inquire for Industry-Specific Strategy &rarr;
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section id="system" class="py-32 px-6 bg-[#030303] reveal">
+        <div class="max-w-4xl mx-auto text-center mb-20">
+            <h2 class="text-4xl md:text-6xl font-black mb-6 uppercase tracking-tighter">THIS IS NOT <br> <span class="gold-text-gradient">VIDEOGRAPHY.</span></h2>
+            <p class="text-gray-400 text-xl font-light">We are marketing infrastructure, not just a production crew.</p>
+        </div>
+        <div class="max-w-6xl mx-auto overflow-x-auto no-scrollbar glass-card rounded-[2rem] border-white/5">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-white/5">
+                        <th class="p-8 text-xs font-black uppercase tracking-widest text-gray-500">Feature</th>
+                        <th class="p-8 text-xs font-black uppercase tracking-widest text-gray-500">Production House</th>
+                        <th class="p-8 text-xs font-black uppercase tracking-widest gold-text-gradient bg-white/[0.02]">Zanohk Deployment</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm font-medium">
+                    <tr class="border-b border-white/5 hover:bg-white/[0.01] transition-colors">
+                        <td class="p-8 text-gray-400">Core Metric</td>
+                        <td class="p-8 text-gray-500 italic">Cinematic Look</td>
+                        <td class="p-8 text-white font-bold bg-white/[0.02]">Marketing Psychology</td>
+                    </tr>
+                    <tr class="border-b border-white/5 hover:bg-white/[0.01] transition-colors">
+                        <td class="p-8 text-gray-400">Output Volume</td>
+                        <td class="p-8 text-gray-500 italic">1–2 Master Files</td>
+                        <td class="p-8 text-white font-bold bg-white/[0.02]">10–50+ Native Assets</td>
+                    </tr>
+                    <tr class="border-b border-white/5 hover:bg-white/[0.01] transition-colors">
+                        <td class="p-8 text-gray-400">Turnaround</td>
+                        <td class="p-8 text-gray-500 italic">14–21 Days</td>
+                        <td class="p-8 text-white font-bold bg-white/[0.02]">Same-Day Delivery</td>
+                    </tr>
+                    <tr class="hover:bg-white/[0.01] transition-colors">
+                        <td class="p-8 text-gray-400">Strategic Goal</td>
+                        <td class="p-8 text-gray-500 italic">Documentation</td>
+                        <td class="p-8 text-white font-bold bg-white/[0.02]">Momentum Capture</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-32 px-6 relative reveal">
+        <div class="light-leak top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"></div>
+        <div class="max-w-7xl mx-auto text-center mb-24">
+            <h2 class="text-5xl md:text-8xl font-black mb-8 font-outfit uppercase tracking-tighter">CHOOSE YOUR <br> <span class="gold-text-gradient">DEPLOYMENT</span></h2>
+            <p class="text-gray-400 text-xl max-w-2xl mx-auto font-light leading-relaxed italic">Stop paying for slow content. Invest in the infrastructure that dominates the attention economy.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-10 max-w-7xl mx-auto items-stretch">
+            
+            <!-- Tier 1 -->
+            <div class="glass-card p-12 rounded-[2.5rem] flex flex-col relative overflow-hidden group">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold-primary/20 to-transparent"></div>
+                <div class="mb-10">
+                    <span class="text-gold-primary uppercase tracking-[0.4em] text-[10px] font-black">Level 01</span>
+                    <h3 class="text-4xl font-black text-white mt-4 mb-6 uppercase tracking-tighter">Presence</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">High-impact coverage for high-volume platform asset capture.</p>
+                </div>
+                <div class="text-5xl font-black gold-text-gradient mb-12">R12,000</div>
+                <ul class="space-y-5 mb-12 text-gray-400 text-sm flex-grow font-medium">
+                    <li class="flex gap-4 items-start">
+                        <div class="check-icon-circle">
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                        </div>
+                        1–2 Live Content Creators
+                    </li>
+                    <li class="flex gap-4 items-start font-black text-gold-light">
+                        <div class="check-icon-circle">
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                        </div>
+                        8 Vertical Videos
+                    </li>
+                    <li class="flex gap-4 items-start">
+                        <div class="check-icon-circle">
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                        </div>
+                        Speaker / Guest Micro-Interviews
+                    </li>
+                    <li class="flex gap-4 items-start italic text-gold-light">
+                        <div class="check-icon-circle">
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                        </div>
+                        48-Hour Delivery Window
+                    </li>
+                </ul>
+                <button onclick="Calendly.initPopupWidget({url: 'https://calendly.com/ukhonastuurman32/30min'});return false;" class="w-full py-5 rounded-2xl border-2 border-gold-primary text-gold-primary font-black uppercase tracking-widest hover:bg-gold-primary hover:text-black transition-all">SELECT TIER 1</button>
+            </div>
+
+            <!-- Tier 2 -->
+            <div class="price-card-popular glass-card p-12 rounded-[2.5rem] flex flex-col relative overflow-hidden group border-2">
+                <div class="absolute -top-1 left-1/2 -translate-x-1/2 px-6 py-2 gold-bg-gradient text-black font-black text-[10px] tracking-[0.3em] rounded-b-xl uppercase shadow-xl">
+                    Most Strategic
+                </div>
+                <div class="mb-10 mt-6">
+                    <span class="text-gold-primary uppercase tracking-[0.4em] text-[10px] font-black">Level 02</span>
+                    <h3 class="text-4xl font-black text-white mt-4 mb-6 uppercase tracking-tighter">Momentum</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">The complete digital saturation framework. Before, During, and After.</p>
+                </div>
+                <div class="text-5xl font-black gold-text-gradient mb-12">R18,000 – R25,000</div>
+                <ul class="space-y-5 mb-12 text-gray-200 text-sm flex-grow font-medium">
+                    <li class="flex gap-4 items-start font-black text-gold-light">
+                        <div class="check-icon-circle">
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                        </div>
+                        12 Vertical Videos (Total)
+                    </li>
+                    <li class="flex gap-4 items-start">
+                        <div class="check-icon-circle">
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                        </div>
+                        Same-Day Live Vertical Drops
+                    </li>
+                    <li class="flex gap-4 items-start">
+                        <div class="check-icon-circle">
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                        </div>
+                        2 x Pre-event Promo Reels
+                    </li>
+                    <li class="flex gap-4 items-start italic font-bold">
+                        <div class="check-icon-circle">
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                        </div>
+                        Post-Event Asset Roadmap
+                    </li>
+                </ul>
+                <button onclick="Calendly.initPopupWidget({url: 'https://calendly.com/ukhonastuurman32/30min'});return false;" class="w-full py-6 rounded-2xl gold-bg-gradient text-black font-black uppercase tracking-[0.2em] cta-button">SELECT MOMENTUM</button>
+            </div>
+
+            <!-- Tier 3 -->
+            <div class="glass-card p-12 rounded-[2.5rem] flex flex-col relative overflow-hidden group">
+                <div class="absolute bottom-0 right-0 w-32 h-32 bg-gold-primary/5 blur-[50px] pointer-events-none"></div>
+                <div class="mb-10">
+                    <span class="text-gold-primary uppercase tracking-[0.4em] text-[10px] font-black">Level 03</span>
+                    <h3 class="text-4xl font-black text-white mt-4 mb-6 uppercase tracking-tighter">Dominance</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Total market saturation for global events and experiences.</p>
+                </div>
+                <div class="text-5xl font-black gold-text-gradient mb-12">R30,000+</div>
+                <ul class="space-y-5 mb-12 text-gray-400 text-sm flex-grow font-medium">
+                    <li class="flex gap-4 items-start font-bold text-gold-light">
+                        <div class="check-icon-circle">
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                        </div>
+                        Multi-Creator Team Deployment
+                    </li>
+                    <li class="flex gap-4 items-start">
+                        <div class="check-icon-circle">
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                        </div>
+                        Paid Ad Asset Generation
+                    </li>
+                    <li class="flex gap-4 items-start">
+                        <div class="check-icon-circle">
+                            <svg fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                        </div>
+                        60-Day Content Amplification Plan
+                    </li>
+                </ul>
+                <button onclick="Calendly.initPopupWidget({url: 'https://calendly.com/ukhonastuurman32/30min'});return false;" class="w-full py-5 rounded-2xl border-2 border-gold-primary text-gold-primary font-black uppercase tracking-widest hover:bg-gold-primary hover:text-black transition-all">INQUIRE DOMINANCE</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Risk Reversal -->
+    <section class="py-32 px-6 bg-white/[0.01] reveal">
+        <div class="max-w-5xl mx-auto glass-card rounded-[3rem] p-16 text-center border-gold-primary/30 border-2 relative overflow-hidden group">
+            <div class="absolute inset-0 bg-gold-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <div class="mb-10 flex justify-center">
+                <div class="w-24 h-24 gold-bg-gradient rounded-full flex items-center justify-center animate-pulse">
+                    <svg class="w-12 h-12 text-black" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                </div>
+            </div>
+            <h2 class="text-4xl md:text-5xl font-black mb-8 uppercase tracking-tighter">THE ZANOHK <span class="gold-text-gradient">GUARANTEE</span></h2>
+            <p class="text-gray-300 text-2xl leading-relaxed max-w-3xl mx-auto italic font-light">
+                "We deal in volume and speed. We guarantee the agreed-upon vertical video volume will be delivered within the specified timeframe. If we miss the quota, we deploy additional creator time at zero cost until your marketing engine is saturated."
+            </p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-32 px-6 max-w-4xl mx-auto reveal">
+        <h2 class="text-3xl font-black mb-16 text-center uppercase tracking-[0.2em] gold-text-gradient">Objections Cleared</h2>
+        
+        <div class="space-y-4">
+            <div class="glass-card rounded-2xl overflow-hidden border border-white/5">
+                <input type="checkbox" id="faq1" class="hidden peer">
+                <label for="faq1" class="flex justify-between items-center p-8 cursor-pointer select-none transition-colors hover:bg-white/[0.03]">
+                    <span class="font-black text-white uppercase text-sm tracking-widest text-left">Why not just hire a videographer?</span>
+                    <svg class="w-6 h-6 text-gold-primary transition-transform duration-500 peer-checked:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                </label>
+                <div class="max-h-0 opacity-0 overflow-hidden px-8 transition-all duration-500 peer-checked:max-h-[500px] peer-checked:opacity-100 peer-checked:pb-8">
+                    <p class="text-gray-400 text-base font-light leading-relaxed">
+                        A videographer focuses on visual perfection and delivery weeks later. We focus on marketing psychology, volume, and rapid execution. We are marketers with cameras, built to feed the algorithm while the hype is peak.
+                    </p>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden border border-white/5">
+                <input type="checkbox" id="faq2" class="hidden peer">
+                <label for="faq2" class="flex justify-between items-center p-8 cursor-pointer select-none transition-colors hover:bg-white/[0.03]">
+                    <span class="font-black text-white uppercase text-sm tracking-widest text-left">How many creators do we get?</span>
+                    <svg class="w-6 h-6 text-gold-primary transition-transform duration-500 peer-checked:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                </label>
+                <div class="max-h-0 opacity-0 overflow-hidden px-8 transition-all duration-500 peer-checked:max-h-[500px] peer-checked:opacity-100 peer-checked:pb-8">
+                    <p class="text-gray-400 text-base font-light leading-relaxed">
+                        It scales based on your deployment tier and event size. Tier 1 usually deploys 1-2 creators, while Tier 3 involves a multi-creator newsroom team to ensure 360-degree narrative coverage.
+                    </p>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden border border-white/5">
+                <input type="checkbox" id="faq3" class="hidden peer">
+                <label for="faq3" class="flex justify-between items-center p-8 cursor-pointer select-none transition-colors hover:bg-white/[0.03]">
+                    <span class="font-black text-white uppercase text-sm tracking-widest text-left">Do you work with our internal team?</span>
+                    <svg class="w-6 h-6 text-gold-primary transition-transform duration-500 peer-checked:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                </label>
+                <div class="max-h-0 opacity-0 overflow-hidden px-8 transition-all duration-500 peer-checked:max-h-[500px] peer-checked:opacity-100 peer-checked:pb-8">
+                    <p class="text-gray-400 text-base font-light leading-relaxed">
+                        Absolutely. We act as your on-ground execution arm. We take your brand guidelines and strategic goals and turn them into real-time content assets, freeing your marketing team to focus on event management.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creator Recruitment Section -->
+    <section id="creators" class="py-32 px-6 relative reveal">
+        <div class="max-w-5xl mx-auto text-center glass-card p-16 rounded-[4rem] border-white/5 bg-gradient-to-br from-white/[0.03] to-transparent">
+            <h2 class="text-4xl md:text-7xl font-black font-outfit uppercase tracking-tighter mb-8 leading-tight">ARE YOU A <br> <span class="gold-text-gradient">TOP-TIER CREATOR?</span></h2>
+            <p class="text-xl text-gray-500 mb-12 max-w-2xl mx-auto font-light">
+                Join the elite deployment network turning global events into marketing engines.
+            </p>
+            <a href="https://forms.gle/GdR4LDbGJAhh7eWf7" target="_blank" class="inline-block px-12 py-6 rounded-2xl gold-bg-gradient text-black font-black text-xl cta-button uppercase tracking-widest">
+                Apply for Deployment
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="py-32 px-6 reveal">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-7xl font-black font-outfit uppercase tracking-tighter mb-6">BRANDS & <span class="gold-text-gradient">COMPANIES?</span></h2>
+                <p class="text-gray-400 text-xl font-light">Whether it's an event, a product launch, or a cross-industry campaign—tell us your goals. We'll engineer the deployment.</p>
+            </div>
+            
+            <div id="contact-form-container" class="glass-card rounded-[3rem] p-10 md:p-16 border-white/5 relative overflow-hidden">
+                <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-8">
+                    <div class="grid md:grid-cols-2 gap-10">
+                        <div class="space-y-3">
+                            <label class="text-[10px] uppercase tracking-[0.4em] font-black text-gray-500 ml-1">Full Name / Brand Lead</label>
+                            <input type="text" name="name" required class="w-full px-6 py-5 rounded-2xl text-white outline-none" placeholder="Enter name">
+                        </div>
+                        <div class="space-y-3">
+                            <label class="text-[10px] uppercase tracking-[0.4em] font-black text-gray-500 ml-1">Business Email</label>
+                            <input type="email" name="email" required class="w-full px-6 py-5 rounded-2xl text-white outline-none" placeholder="Enter email">
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <label class="text-[10px] uppercase tracking-[0.4em] font-black text-gray-500 ml-1">Industry & Project Scope</label>
+                        <input type="text" name="event-details" required class="w-full px-6 py-5 rounded-2xl text-white outline-none" placeholder="E.g. Real Estate Development / E-Commerce Launch">
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="text-[10px] uppercase tracking-[0.4em] font-black text-gray-500 ml-1">Your Requirements</label>
+                        <textarea name="requirements" required rows="5" class="w-full px-6 py-5 rounded-2xl text-white outline-none resize-none" placeholder="Describe your marketing objectives, volume needs, or industry-specific goals..."></textarea>
+                    </div>
+
+                    <button type="submit" id="form-submit-btn" class="w-full py-6 rounded-2xl gold-bg-gradient text-black font-black text-xl cta-button uppercase tracking-widest shadow-2xl">
+                        Send Strategic Request
+                    </button>
+                </form>
+
+                <!-- Success UI -->
+                <div id="success-message" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-black/95 text-center p-12 transition-all duration-700 opacity-0 scale-90 backdrop-blur-3xl">
+                    <div class="w-24 h-24 gold-bg-gradient rounded-full flex items-center justify-center mb-8 shadow-2xl animate-bounce">
+                        <svg class="w-12 h-12 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <h3 class="text-5xl font-black gold-text-gradient mb-6 uppercase tracking-tighter">Inquiry Logged</h3>
+                    <p class="text-gray-400 text-xl max-w-md font-light">Our strategy team will analyze your request and reach out within 24 hours.</p>
+                    <button onclick="resetForm()" class="mt-12 text-[10px] uppercase tracking-[0.5em] font-black text-gray-600 hover:text-white transition-colors">Submit Another</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="booking" class="py-48 px-6 relative text-center overflow-hidden reveal">
+        <div class="light-leak top-0 left-1/2 -translate-x-1/2 opacity-30"></div>
+        <div class="max-w-5xl mx-auto relative z-10">
+            <h2 class="text-6xl md:text-9xl font-black mb-12 font-outfit leading-[0.9] tracking-tighter uppercase">
+                STOP LEAVING <br> <span class="gold-text-gradient uppercase">ROI ON THE TABLE.</span>
+            </h2>
+            <p class="text-2xl text-gray-400 mb-16 max-w-3xl mx-auto font-light leading-relaxed">
+                Whether it's a one-day event or a year-long brand campaign. Build a marketing engine that dominates.
+            </p>
+            <div class="flex flex-col items-center gap-10">
+                <button onclick="Calendly.initPopupWidget({url: 'https://calendly.com/ukhonastuurman32/30min'});return false;" class="px-16 py-8 rounded-3xl gold-bg-gradient text-black font-black text-3xl cta-button uppercase tracking-widest shadow-2xl transform hover:scale-110">
+                    Apply for Deployment
+                </button>
+                <p class="text-gray-600 uppercase text-[10px] tracking-[0.6em] font-black animate-pulse italic">Only 2 deployment slots remaining for Q2</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 px-6 border-t border-white/5 bg-[#020202]">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="flex items-center gap-6 group">
+                <img src="Zanohk_Media_Logo-01_2_40.png" alt="Zanohk Media Logo" class="h-14 w-auto group-hover:rotate-12 transition-transform duration-500">
+                <span class="text-2xl font-bold gold-text-gradient tracking-tighter uppercase">Zanohk Media</span>
+            </div>
+            <div class="text-gray-600 text-[10px] tracking-[0.4em] uppercase font-black text-center md:text-right">
+                &copy; 2026 ZANOHK MEDIA. <br> ENGINEERED FOR HYPER-GROWTH.
+            </div>
+            <div class="flex gap-10 text-gray-400 uppercase text-[10px] tracking-[0.3em] font-black">
+                <button onclick="togglePrivacy(true)" class="hover:text-gold-primary transition-colors uppercase font-black">Privacy</button>
+                <button onclick="toggleTerms(true)" class="hover:text-gold-primary transition-colors uppercase font-black">Terms</button>
+                <a href="https://www.instagram.com/zanohkmedia" target="_blank" class="hover:text-gold-primary transition-colors uppercase font-black">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacy-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-6 bg-black/90 backdrop-blur-xl">
+        <div class="glass-card w-full max-w-4xl max-h-[85vh] overflow-y-auto rounded-[2rem] border-gold-primary/30 border-2 p-10 md:p-16 relative">
+            <button onclick="togglePrivacy(false)" class="absolute top-8 right-8 text-gold-primary hover:text-white transition-colors z-10">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="prose prose-invert max-w-none">
+                <h1 class="text-4xl font-black gold-text-gradient uppercase tracking-tighter mb-8">Privacy Policy</h1>
+                <p class="text-gray-400 text-sm mb-12 italic">Effective Date: February 17, 2026</p>
+                
+                <div class="space-y-10 text-gray-300 font-light leading-relaxed">
+                    <section>
+                        <h2 class="text-xl font-bold text-white uppercase tracking-widest mb-4">1. Information We Collect</h2>
+                        <h3 class="text-gold-light font-bold mb-2">A. Client & Inquiry Data</h3>
+                        <p>When you contact us for a strategy request or book a call via Calendly, we collect: Full Name, Work Email Address, Event Details (Date, Type, Location), and Specific Marketing Goals.</p>
+                        <h3 class="text-gold-light font-bold mt-4 mb-2">B. Creator Application Data</h3>
+                        <p>For network applications, we collect portfolio links, social handles, equipment lists, and geographical availability.</p>
+                        <h3 class="text-gold-light font-bold mt-4 mb-2">C. On-Site Content (Visual Assets)</h3>
+                        <p>As part of our Creator Deployment infrastructure, we capture video and photographic assets of event attendees, speakers, and staff.</p>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-white uppercase tracking-widest mb-4">2. How We Use Your Data</h2>
+                        <p>We use collected information to tailor creator deployment strategies, process applications, generate high-volume native content for clients, and improve our digital infrastructure.</p>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-white uppercase tracking-widest mb-4">3. On-Site Content Creation</h2>
+                        <p>Zanohk Media creators capture live event content intended for public digital distribution (Instagram, TikTok, LinkedIn, etc.).</p>
+                        <ul class="list-disc ml-6 mt-4 space-y-2">
+                            <li><strong>Narrative Control:</strong> We work under the brand guidelines of the client.</li>
+                            <li><strong>Permissions:</strong> Clients are responsible for ensuring attendees are notified of filming via event signage or ticket terms.</li>
+                            <li><strong>Asset Storage:</strong> Visual assets are stored in our libraries for up to 24 months.</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-white uppercase tracking-widest mb-4">4. Data Sharing</h2>
+                        <p>We do not sell personal information. Data is shared only with service providers (Calendly, Formspree), strategic partners deployed to your event, or as required by law.</p>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-white uppercase tracking-widest mb-4">5. Contact Us</h2>
+                        <p>Questions about this policy? Contact us at: <a href="mailto:ukhonastuurman32@gmail.com" class="text-gold-primary underline">ukhonastuurman32@gmail.com</a></p>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms and Conditions Modal -->
+    <div id="terms-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-6 bg-black/90 backdrop-blur-xl">
+        <div class="glass-card w-full max-w-4xl max-h-[85vh] overflow-y-auto rounded-[2rem] border-gold-primary/30 border-2 p-10 md:p-16 relative">
+            <button onclick="toggleTerms(false)" class="absolute top-8 right-8 text-gold-primary hover:text-white transition-colors z-10">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="prose prose-invert max-w-none">
+                <h1 class="text-4xl font-black gold-text-gradient uppercase tracking-tighter mb-8">Terms of Service</h1>
+                <p class="text-gray-400 text-sm mb-12 italic">Last Updated: February 17, 2026</p>
+                
+                <div class="space-y-10 text-gray-300 font-light leading-relaxed">
+                    <section>
+                        <h2 class="text-xl font-bold text-white uppercase tracking-widest mb-4">1. Scope of Service</h2>
+                        <p>Zanohk Media provides "Creator Deployment" services—the physical deployment of trained on-site content creators to generate high-volume digital assets. We are not a traditional slow-turnaround production house; our infrastructure is built for speed and digital saturation.</p>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-white uppercase tracking-widest mb-4">2. The Performance Promise</h2>
+                        <p>We guarantee the delivery of the asset volume agreed upon in your specific tier. In the event of a volume shortfall due to technical issues, we will provide additional post-event creator support or additional asset generation at no cost until the saturation quota is met.</p>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-white uppercase tracking-widest mb-4">3. Content Ownership & Usage</h2>
+                        <ul class="list-disc ml-6 mt-4 space-y-2">
+                            <li><strong>Client Rights:</strong> Upon final payment, the client owns the full usage rights to the final edited assets for marketing purposes across all platforms.</li>
+                            <li><strong>Zanohk Media Rights:</strong> Zanohk Media retains the right to use any captured content for its own portfolio, marketing, and case study purposes unless a Non-Disclosure Agreement (NDA) is signed prior to deployment.</li>
+                            <li><strong>Raw Assets:</strong> Raw footage libraries are provided as part of specific tiers. Zanohk is not responsible for asset storage beyond 6 months post-delivery.</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-white uppercase tracking-widest mb-4">4. Payment & Cancellation</h2>
+                        <p>Deployments require a non-refundable commencement deposit to secure the creator window. Full payment is required prior to the release of high-resolution, watermark-free native assets. Cancellations within 72 hours of deployment incur a 50% kill-fee to cover creator scheduling.</p>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-white uppercase tracking-widest mb-4">5. On-Site Requirements</h2>
+                        <p>Clients must provide necessary event access, safety briefings, and media credentials for deployed creators. Zanohk Media creators operate under a "Live Newsroom" model and require minimal but clear brief alignment prior to the event ignition.</p>
+                    </section>
+
+                    <section>
+                        <h2 class="text-xl font-bold text-white uppercase tracking-widest mb-4">6. Limitation of Liability</h2>
+                        <p>Zanohk Media is not liable for marketing performance (e.g., specific view counts or sales) as external platform algorithms are beyond our control. Our liability is limited to the successful execution of the Creator Deployment System and the delivery of native assets.</p>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal Logic
+        function togglePrivacy(show) {
+            const modal = document.getElementById('privacy-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function toggleTerms(show) {
+            const modal = document.getElementById('terms-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Reveal on scroll logic
+        const reveals = document.querySelectorAll(".reveal");
+        function reveal() {
+            reveals.forEach(r => {
+                const windowHeight = window.innerHeight;
+                const elementTop = r.getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    r.classList.add("active");
+                }
+            });
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Initial check
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const btn = document.getElementById('form-submit-btn');
+            
+            const originalText = btn.innerText;
+            btn.innerText = "TRANSMITTING...";
+            btn.disabled = true;
+            btn.style.opacity = "0.5";
+
+            const formData = new FormData(form);
+            const object = Object.fromEntries(formData.entries());
+            const json = JSON.stringify(object);
+
+            try {
+                const response = await fetch("https://formspree.io/f/mqedbakj", {
+                    method: "POST",
+                    body: json,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    showStatus('success');
+                } else {
+                    console.error("Formspree error");
+                }
+            } catch (error) {
+                console.error("Submission error:", error);
+            } finally {
+                btn.innerText = originalText;
+                btn.disabled = false;
+                btn.style.opacity = "1";
+            }
+        }
+
+        function showStatus(type) {
+            const successMsg = document.getElementById('success-message');
+            const activeMsg = type === 'success' ? successMsg : null;
+            if(activeMsg) {
+                activeMsg.classList.remove('hidden');
+                setTimeout(() => {
+                    activeMsg.classList.add('opacity-100', 'scale-100');
+                }, 10);
+            }
+        }
+
+        function resetForm() {
+            const successMsg = document.getElementById('success-message');
+            const form = document.getElementById('contact-form');
+            successMsg.classList.remove('opacity-100', 'scale-100');
+            setTimeout(() => {
+                successMsg.classList.add('hidden');
+            }, 500);
+            form.reset();
+        }
+    </script>
+
+</body>
+</html>
